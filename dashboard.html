@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AyurSutra - Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<script>
+if(localStorage.getItem('loggedIn')!=='true'){
+  window.location.href='login.html';
+}
+</script>
+
+<aside class="sidebar">
+  <h2>AyurSutra</h2>
+  <ul>
+    <li class="menu-btn active" data-target="patients">Patients</li>
+    <li class="menu-btn" data-target="appointments">Appointments</li>
+    <li class="menu-btn" data-target="therapies">Therapies</li>
+    <li class="menu-btn" data-target="prescriptions">Prescriptions</li>
+    <li class="menu-btn" data-target="billing">Billing</li>
+    <li class="menu-btn" data-target="analytics">Analytics</li>
+    <li class="menu-btn" id="logoutBtn">Logout</li>
+  </ul>
+</aside>
+
+<main class="main-content">
+  <div class="dashboard-summary">
+    <div class="summary-card" id="summaryPatients">Patients: 0</div>
+    <div class="summary-card" id="summaryAppointments">Appointments: 0</div>
+    <div class="summary-card" id="summaryRevenue">Revenue: ₹0</div>
+  </div>
+
+  <div class="panel active" id="patients"></div>
+  <div class="panel" id="appointments"></div>
+  <div class="panel" id="therapies"></div>
+  <div class="panel" id="prescriptions"></div>
+  <div class="panel" id="billing"></div>
+  <div class="panel" id="analytics"></div>
+</main>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
